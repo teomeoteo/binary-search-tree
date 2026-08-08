@@ -1,0 +1,99 @@
+require_relative 'node'
+
+class Tree
+  attr_accessor :array, :root
+  def initialize(array = Array.new)
+    sorted_array = array.uniq.sort
+    @root = build_tree(sorted_array)
+  end
+
+  # discord user visualisation
+
+  def pretty_print(node = @root, prefix = '', is_left: true)
+    return unless node
+
+    pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", is_left: false)
+    puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
+    pretty_print(node.left, "#{prefix}#{is_left ? '    ' : '│   '}", is_left: true)
+  end
+
+  # Recursive approach
+  def include?(value = nil, current = @root)
+    return false if current.nil?
+    if current.data == value
+      return true
+    elsif value > current.data
+      self.include?(value, current.right)
+    else
+      self.include?(value, current.left)
+    end
+  end
+
+  # Iterative approach
+  def insert(value)
+    return @root = Node.new(value) if @root.nil?
+    current = @root
+    while current
+      if value == current.data
+        puts "Value already inside the tree!"
+        return
+      elsif value > current.data
+        if current.right.nil?
+          return current.right = Node.new(value)
+        else
+          current = current.right
+        end
+      else
+        if current.left.nil?
+          return current.left = Node.new(value)
+        else
+          current = current.left
+        end
+      end
+    end
+  end
+
+  def smallest(node)
+    return node if node.left.nil?
+    smallest(node.left)
+  end
+
+  def delete(value = nil, current = @root)
+    return if current.nil?
+    if value > current.data
+      current.right = delete(value, current.right)
+    elsif value < current.data
+      current.left = delete(value, current.left)
+    else
+      return current.right if current.left.nil?
+      return current.left if current.right.nil?
+      replacement = smallest(current.right)
+      current.data = replacement.data
+      current.right = delete(replacement.data, current.right)
+    end
+
+    current
+  end
+
+  private
+
+  # example array: [12, 7, 23, 54, 3, 5, 1, 13]
+  # Recursive approach
+  def build_tree(arr = [], start = 0, ending = arr.length - 1)
+    return nil if start > ending
+    mid = (start + ending) / 2
+    root = Node.new(arr[mid])
+    root.left = build_tree(arr.slice!(start, mid))
+    root.right = build_tree(arr.slice!(1, arr.length - 1))
+    root
+  end
+end
+
+tree = Tree.new([12, 7, 23, 54, 3, 5, 1, 13])
+p tree.include?(4)
+
+tree.pretty_print
+
+tree.delete(7)
+
+tree.pretty_print
