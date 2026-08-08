@@ -75,6 +75,42 @@ class Tree
     current
   end
 
+  def level_order
+    return enum_for(:level_order) unless block_given?
+    return self if @root.nil
+
+    queue = [@root]
+
+    until queue.empty?
+      current = queue.shift
+
+      yield current.data
+
+      queue << current.left if current.left
+      queue << current.right if curent.right
+    end
+
+    self
+  end
+
+  def level_order_recursive(queue = nil, &block)
+      return enum_for(:level_order_recursive) unless block_given?
+      
+      queue ||= [@root].compact
+
+      return self if queue.empty?
+
+      current = queue.shift
+      yield current
+
+      queue << current.left if current.left
+      queue << current.right if current.right
+
+      level_order_recursive(queue, &block)
+
+      self
+  end
+
   private
 
   # example array: [12, 7, 23, 54, 3, 5, 1, 13]
