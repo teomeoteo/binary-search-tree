@@ -163,6 +163,8 @@ class Tree
     end
   end
 
+  private
+
   def find(value, current = @root)
     return nil if current.nil?
     return current if current.data == value
@@ -173,8 +175,6 @@ class Tree
       find(value, current.right)
     end
   end
-
-  private
 
   # example array: [12, 7, 23, 54, 3, 5, 1, 13]
   # Recursive approach
