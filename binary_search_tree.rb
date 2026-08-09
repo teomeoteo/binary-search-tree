@@ -163,6 +163,22 @@ class Tree
     end
   end
 
+  def balanced?(current = @root)
+    return true if current.nil?
+    balanced?(current.left) && balanced?(current.right) &&
+    (height(nil, current.left) - height(nil, current.right)).abs <= 1
+  end
+
+  def rebalance
+    if balanced?
+      puts "Tree already balanced!"
+    else
+      array = []
+    inorder { |val| array << val }
+    @root = build_tree(array)
+    end
+  end
+
   private
 
   def find(value, current = @root)
