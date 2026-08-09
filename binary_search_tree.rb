@@ -111,6 +111,36 @@ class Tree
       self
   end
 
+  def preorder(current = @root, &block)
+    return enum_for(:preorder) unless block_given?
+
+    return self if current.nil?
+
+    yield current.data
+    preorder(current.left, &block)
+    preorder(current.right, &block)
+  end
+
+  def inorder(current = @root, &block)
+    return enum_for(:inorder) unless block_given?
+
+    return self if current.nil?
+
+    inorder(current.left, &block)
+    yield current.data
+    inorder(current.right, &block)
+  end
+
+  def postorder(current = @root, &block)
+    return enum_for(:postorder) unless block_given?
+
+    return self if current.nil?
+
+    postorder(current.left, &block)
+    postorder(current.right, &block)
+    yield current.data
+  end
+
   private
 
   # example array: [12, 7, 23, 54, 3, 5, 1, 13]
@@ -128,8 +158,15 @@ end
 tree = Tree.new([12, 7, 23, 54, 3, 5, 1, 13])
 p tree.include?(4)
 
-tree.pretty_print
+# tree.pretty_print
 
-tree.delete(7)
+# tree.delete(7)
 
 tree.pretty_print
+tree.level_order_recursive { |val| puts val.data }
+puts "Preorder NEXT"
+tree.preorder { |val| puts val }
+puts "Inorder NEXT"
+tree.inorder { |val| puts val }
+puts "Postorder NEXT"
+tree.postorder { |val| puts val }
