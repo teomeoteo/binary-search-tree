@@ -141,6 +141,39 @@ class Tree
     yield current.data
   end
 
+  def height(value = nil, current = @root)
+    current = value.nil? ? current : find(value)
+    return -1 if current.nil?
+
+    left_height = height(nil, current.left)
+    right_height = height(nil, current.right)
+
+    current_height = [left_height, right_height].max + 1
+  end
+
+  def depth(value = nil, current = @root, depth = 0)
+    return nil if current.nil? || value.nil?
+
+    return depth if current.data == value
+
+    if value < current.data
+      depth(value, current.left, depth + 1)
+    else
+      depth(value, current.right, depth + 1)
+    end
+  end
+
+  def find(value, current = @root)
+    return nil if current.nil?
+    return current if current.data == value
+
+    if value < current.data
+      find(value, current.left)
+    else
+      find(value, current.right)
+    end
+  end
+
   private
 
   # example array: [12, 7, 23, 54, 3, 5, 1, 13]
@@ -170,3 +203,7 @@ puts "Inorder NEXT"
 tree.inorder { |val| puts val }
 puts "Postorder NEXT"
 tree.postorder { |val| puts val }
+puts "Height"
+p tree.height(1)
+p tree.height
+p tree.depth(6)
